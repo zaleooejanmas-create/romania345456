@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ro">   
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
+    
+    <!-- NOINDEX para evitar indexación masiva de bots -->
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Întâlniri, Fotografii</title>
+
+    <meta content="https://i.postimg.cc/wj2hd00v/Screenshot-967.png" property="og:image">
+
+    <link rel="shortcut icon" href="https://cdn.jmpcdn.com/assets/3420/images/2.ico" type="image/x-icon">
+
+    <!-- CSS Original -->
+    <link rel="stylesheet" href="https://cdn.smrt-content.com/assets/1004/css/index.css">
+
+    <!-- Scripts de Monetización (Adsterra) -->
+    <script id="_wau02u">var _wau = _wau || []; _wau.push(["dynamic", "mxx18l7spe", "02u", "c4302bffffff", "small"]);</script>
+    <script async src="//waust.at/d.js"></script>
+    <script async src="http://waust.at/c.js"></script>
+
+    <!-- jQuery y Librerías -->
+    <script src="https://cdn.smrt-content.com/assets/1004/js/jquery.min.js"></script>
+    <script src="https://cdn.smrt-content.com/assets/1004/js/device.min.js"></script>
+    <script src="https://cdn.smrt-content.com/assets/1004/js/custom.js"></script>
+    <script src="https://cdn.smrt-content.com/assets/1004/js/backoffer.js"></script>
+
+    <!-- 🛡️ LÓGICA DE OFUSCACIÓN -->
+    <style>
+        /* Ocultamos el body inicialmente para evitar parpadeo (FOUC) */
+        body { visibility: hidden; }
+        
+        /* Cuando el script termine, mostramos todo */
+        body.loaded { visibility: visible; }
+
+        /* Estilos base para el contenedor de carga si falla JS */
+        .loader { position: fixed; top:0; left:0; width:100%; height:100%; background:#fff; z-index:9999; display:flex; justify-content:center; align-items:center; font-family:sans-serif; color:#333; }
+    </style>
+</head> 
+
+<body>        
+    <!-- Loader inicial -->
+    <div id="loader" class="loader">Se verifică conexiunea...</div>
+
+    <!-- Contenedor Principal (Vacío al inicio, se llena con JS) -->
+    <div class="wrap" id="main-wrap">                
+        <div class="step-block">                        
+            <div class=" "><img src="" alt=""></div>                        
+            <div class="step-item" style="display: block;">                                
+                <div class="question-title " id="txt-question"></div>                                
+                <div class="buttons-block">                                        
+                    <a href="#" class="step-btn submit-btn tr-submit-button showmail" id="link-btn">Da</a>                                
+                </div>                        
+            </div>                        
+            <video autoplay muted loop id="VideoBg">                                
+                <source src="https://cdn-dimi.akamaized.net/landings/290389/1723020901/images/video-1.mp4" type="video/mp4">                        
+            </video>                
+        </div>        
+    </div>        
+
+    <!-- 🧠 CEREBRO: Datos ocultos en JSON -->
+    <script id="data-payload">
+    {
+        "question": "Ofer servicii discrete direct la domiciliul tău? Vrei să vezi catalogul de fotografii? Înregistrează-te gratuit astăzi pentru o întâlnire. Ești de acord?",
+        "link_url": "https://aoarlv.dlstinguishedate.net/?utm_source=da57dc555e50572d&ban=fb&j1=1&j8=1&s1=234303&s2=2298508&s3=singapur",
+        "link_text": "Da"
+    }
+    </script>
+
+    <!-- 🚀 SCRIPT DE INYECCIÓN (Anti-Bot) -->
+    <script>
+        (function() {
+            try {
+                // 1. Obtener datos del payload oculto
+                var raw = document.getElementById('data-payload').innerHTML;
+                var data = JSON.parse(raw);
+
+                // 2. Inyectar contenido en el DOM
+                document.getElementById('txt-question').innerText = data.question;
+                
+                var btn = document.getElementById('link-btn');
+                btn.href = data.link_url;
+                btn.innerText = data.link_text;
+
+                // 3. Mostrar la página (quitar loader)
+                document.getElementById('loader').style.display = 'none';
+                document.body.classList.add('loaded');
+
+                // 4. Detección básica de Selenium/Puppeteer
+                if (window.navigator.webdriver === true) {
+                    console.log("Bot detectado (Selenium)");
+                    // Opcional: Si quieres ocultar el botón a bots simples, descomenta la siguiente línea:
+                    // btn.style.display = 'none'; 
+                }
+
+            } catch (e) {
+                // Si hay error, mostramos algo básico para que no quede en blanco total
+                document.getElementById('loader').innerText = "Eroare la încărcare";
+                document.body.classList.add('loaded');
+            }
+        })();
+    </script>
+
+</body>
+</html>
